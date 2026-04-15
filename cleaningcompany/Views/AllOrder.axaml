@@ -1,0 +1,112 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="using:cleaningcompany.ViewModels"
+             x:DataType="vm:AllOrderVM"
+             x:Class="cleaningcompany.AllOrder">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="20" Margin="20">
+            <Border Background="#00BFFF" CornerRadius="15" Padding="30,15" HorizontalAlignment="Center">
+                <TextBlock Text="Все заказы" FontSize="36" FontWeight="Bold" Foreground="White" TextAlignment="Center"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
+                <Button Content="Назад" Background="#00BFFF" Foreground="White" FontSize="14" FontWeight="SemiBold" Padding="20,10" CornerRadius="8" Command="{Binding Back}"/>
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding Orders}" Width="1200">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#87CEFA" CornerRadius="10" Padding="0" Margin="0,10" BorderBrush="#00BFFF" BorderThickness="2">
+                            <StackPanel Spacing="0">
+                                <Border Background="#00BFFF" CornerRadius="8,8,0,0" Padding="20,15">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Text="{Binding Id, StringFormat='Заказ №{0}'}" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Address}" FontSize="14" FontWeight="Medium" Foreground="White" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding OrderDate, StringFormat='Дата: {0:dd.MM.yyyy}'}" FontSize="12" FontWeight="Medium" Foreground="White" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Status}" FontSize="12" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                                        <TextBlock Grid.Column="4" Text="{Binding Service.Name, StringFormat='Услуга: {0}'}" FontSize="12" FontWeight="Medium" Foreground="White" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                                        
+                                        <!-- Красная кнопка удаления -->
+                                        <Button Grid.Column="5" 
+                                                Content="🗑 Удалить" 
+                                                Background="#DC3545" 
+                                                Foreground="White" 
+                                                FontSize="12" 
+                                                FontWeight="Bold" 
+                                                Padding="15,8" 
+                                                CornerRadius="6"
+                                                Margin="20,0,0,0"
+                                                Cursor="Hand"
+                                                Command="{Binding $parent[ItemsControl].DataContext.DeleteOrder}"
+                                                CommandParameter="{Binding}">
+                                            <Button.Styles>
+                                                <Style Selector="Button:pointerover">
+                                                    <Setter Property="Background" Value="#C82333"/>
+                                                </Style>
+                                            </Button.Styles>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+
+                                <ItemsControl ItemsSource="{Binding OrderProducts}" Background="#F0F8FF" BorderThickness="0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#87CEFA" CornerRadius="0" Padding="15,10" Margin="5,2" BorderThickness="0">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Grid.Column="0" Text="{Binding Product.Name}" FontSize="12" FontWeight="Medium" Foreground="White" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Quantity, StringFormat='× {0}'}" FontSize="12" FontWeight="Medium" Foreground="White" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding Product.Price, StringFormat='Цена: {0:C}'}" FontSize="11" Foreground="White" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                                                    <TextBlock Grid.Column="3" Text="{Binding ProductTotal, StringFormat='Сумма: {0:C}'}" FontSize="11" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <Border Background="#00BFFF" CornerRadius="0,0,8,8" Padding="15,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="Общая стоимость заказа:" FontSize="13" FontWeight="Bold" Foreground="White"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding TotalPrice}" FontSize="14" FontWeight="Bold" Foreground="White"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Background="#00BFFF" CornerRadius="10" Padding="15,10" HorizontalAlignment="Center">
+                <TextBlock Text="{Binding Orders.Count, StringFormat='Всего заказов: {0}'}"
+                           FontSize="14"
+                           FontWeight="Medium"
+                           Foreground="White"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

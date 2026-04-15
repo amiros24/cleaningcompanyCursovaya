@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 xmlns:vm="using:cleaningcompany.ViewModels"
+			 x:DataType="vm:RegVM"
+             x:Class="cleaningcompany.Reg">
+	<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+		<Border Background="#00BFFF" CornerRadius="15" Padding="30,15" HorizontalAlignment="Center" Margin="0,0,0,20">
+			<TextBlock Text="ClearPoint" FontSize="36" FontWeight="Bold" Foreground="White" TextAlignment="Center"/>
+		</Border>
+		<TextBox Margin="0 10" Watermark="Логин" Text="{Binding Newuser.Username}" Width="400"></TextBox>
+		<TextBox  Watermark="Пароль" Text="{Binding Newuser.Password}"></TextBox>
+		<Button Margin="0 10"  Command="{Binding RegUser}" Background="#00BFFF" HorizontalAlignment="Center" VerticalAlignment="Center">
+			<TextBlock Text="Зарегистрироваться"></TextBlock>
+		</Button>
+	</StackPanel>
+</UserControl>

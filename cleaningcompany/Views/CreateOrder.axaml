@@ -1,0 +1,160 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+             xmlns:vm="using:cleaningcompany.ViewModels"
+             x:DataType="vm:CreateOrderVM"
+             x:Class="cleaningcompany.CreateOrder">
+
+	<ScrollViewer VerticalScrollBarVisibility="Auto">
+		<StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="20" Margin="20">
+
+			<Border Background="#28A745" CornerRadius="15" Padding="30,15" HorizontalAlignment="Center">
+				<TextBlock Text="Оформление заказа" FontSize="36" FontWeight="Bold" Foreground="White" TextAlignment="Center"/>
+			</Border>
+
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
+				<Button Content="Назад" Background="#6C757D" Foreground="White" FontSize="14" FontWeight="SemiBold" Padding="20,10" CornerRadius="8" Command="{Binding Back}"/>
+				<Button Content="Подтвердить заказ" Background="#28A745" Foreground="White" FontSize="14" FontWeight="SemiBold" Padding="20,10" CornerRadius="8" Command="{Binding ConfirmOrder}"/>
+			</StackPanel>
+
+			<Grid ColumnSpacing="20" RowSpacing="10">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="*"/>
+				</Grid.ColumnDefinitions>
+
+				<StackPanel Grid.Column="0" Spacing="15">
+					<Border Background="#00BFFF" CornerRadius="10" Padding="15">
+						<TextBlock Text="Выберите услугу" FontSize="20" FontWeight="Bold" Foreground="White"/>
+					</Border>
+
+					<ListBox ItemsSource="{Binding Services}"
+                             SelectedItem="{Binding SelectedService}"
+                             Height="150"
+                             Background="#F0F8FF"
+                             BorderThickness="0"
+                             CornerRadius="10">
+						<ListBox.ItemTemplate>
+							<DataTemplate>
+								<Border Background="#87CEFA" CornerRadius="8" Padding="15,10" Margin="5">
+									<Grid>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*"/>
+											<ColumnDefinition Width="Auto"/>
+											<ColumnDefinition Width="Auto"/>
+										</Grid.ColumnDefinitions>
+										<TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+										<TextBlock Grid.Column="1" Text="{Binding Price, StringFormat='{}{0}₽'}" FontSize="14" FontWeight="Medium" Foreground="White" Margin="20,0"/>
+										<TextBlock Grid.Column="2" Text="{Binding DurationHours}" FontSize="12" Foreground="White"/>
+									</Grid>
+								</Border>
+							</DataTemplate>
+						</ListBox.ItemTemplate>
+					</ListBox>
+
+					<Border Background="#00BFFF" CornerRadius="10" Padding="15">
+						<TextBlock Text="Доступные товары" FontSize="20" FontWeight="Bold" Foreground="White"/>
+					</Border>
+
+					<ListBox ItemsSource="{Binding Products}"
+                             Height="300"
+                             Background="#F0F8FF"
+                             BorderThickness="0"
+                             CornerRadius="10">
+						<ListBox.ItemTemplate>
+							<DataTemplate>
+								<Border Background="#87CEFA" CornerRadius="8" Padding="15,10" Margin="5">
+									<Grid>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*"/>
+											<ColumnDefinition Width="Auto"/>
+											<ColumnDefinition Width="Auto"/>
+											<ColumnDefinition Width="Auto"/>
+										</Grid.ColumnDefinitions>
+										<TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+										<TextBlock Grid.Column="1" Text="{Binding Price, StringFormat='{}{0}₽'}" FontSize="14" FontWeight="Medium" Foreground="White" Margin="20,0" VerticalAlignment="Center"/>
+
+										<StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" Margin="20,0">
+											<TextBox Name="QuantityBox" Width="60" Text="1" TextAlignment="Center"/>
+											<Button Content="+" Background="#28A745" Foreground="White" Width="30"
+                                                    Command="{Binding $parent[UserControl].DataContext.AddToCart}"
+                                                    CommandParameter="{Binding}"/>
+										</StackPanel>
+									</Grid>
+								</Border>
+							</DataTemplate>
+						</ListBox.ItemTemplate>
+					</ListBox>
+
+					<Border Background="#00BFFF" CornerRadius="10" Padding="15">
+						<TextBlock Text="Адрес доставки" FontSize="20" FontWeight="Bold" Foreground="White"/>
+					</Border>
+
+					<TextBox Text="{Binding Address}"
+                             Watermark="Введите адрес..."
+                             Height="100"
+                             AcceptsReturn="True"
+                             Background="White"
+                             CornerRadius="8"
+                             Padding="10"/>
+				</StackPanel>
+
+				<StackPanel Grid.Column="1" Spacing="15">
+					<Border Background="#00BFFF" CornerRadius="10" Padding="15">
+						<TextBlock Text="Корзина" FontSize="20" FontWeight="Bold" Foreground="White"/>
+					</Border>
+
+					<ScrollViewer Height="500">
+						<ItemsControl ItemsSource="{Binding CartItems}">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate>
+									<Border Background="#87CEFA" CornerRadius="8" Padding="15,10" Margin="5">
+										<Grid>
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition Width="*"/>
+												<ColumnDefinition Width="Auto"/>
+												<ColumnDefinition Width="Auto"/>
+												<ColumnDefinition Width="Auto"/>
+											</Grid.ColumnDefinitions>
+
+											<TextBlock Grid.Column="0" Text="{Binding Product.Name}" FontSize="14" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+
+											<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" Margin="20,0" VerticalAlignment="Center">
+												<Button Content="-" Background="#DC3545" Foreground="White" Width="30"
+                                                        Command="{Binding $parent[UserControl].DataContext.RemoveFromCart}"
+                                                        CommandParameter="{Binding}"/>
+												<TextBlock Text="{Binding Quantity}" FontSize="14" FontWeight="Bold" Foreground="White" Width="40" TextAlignment="Center"/>
+												<Button Content="+" Background="#28A745" Foreground="White" Width="30"
+                                                        Command="{Binding $parent[UserControl].DataContext.AddToCart}"
+                                                        CommandParameter="{Binding Product}"/>
+											</StackPanel>
+
+											<TextBlock Grid.Column="2" Text="{Binding ProductTotal, StringFormat='{}{0}₽'}" FontSize="14" FontWeight="Bold" Foreground="White" Margin="20,0" VerticalAlignment="Center"/>
+
+											<Button Grid.Column="3" Content="🗑" Background="#DC3545" Foreground="White" Width="40"
+                                                    Command="{Binding $parent[UserControl].DataContext.RemoveFromCart}"
+                                                    CommandParameter="{Binding}"/>
+										</Grid>
+									</Border>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+					<Border Background="#28A745" CornerRadius="10" Padding="15">
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+							<TextBlock Grid.Column="0" Text="Итого:" FontSize="18" FontWeight="Bold" Foreground="White"/>
+							<TextBlock Grid.Column="1" Text="{Binding TotalPrice, StringFormat='{}{0}₽'}" FontSize="18" FontWeight="Bold" Foreground="White"/>
+						</Grid>
+					</Border>
+				</StackPanel>
+			</Grid>
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

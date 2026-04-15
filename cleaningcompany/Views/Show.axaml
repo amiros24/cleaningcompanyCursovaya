@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="using:cleaningcompany.ViewModels"
+             x:DataType="vm:ShowVM"
+             x:Class="cleaningcompany.Show">
+
+	<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20">
+		<Border Background="#00BFFF" CornerRadius="15" Padding="30,15" HorizontalAlignment="Center">
+			<TextBlock Text="ClearPoint" FontSize="36" FontWeight="Bold" Foreground="White" TextAlignment="Center"/>
+		</Border>
+		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
+			<Button Content="Сделать заказ" Background="#28A745" Foreground="White" FontSize="14" FontWeight="SemiBold" Padding="20,10" CornerRadius="8" Command="{Binding CreateOrder}"/>
+			<Button Content="Мои заказы" Background="#00BFFF" Foreground="White" FontSize="14" FontWeight="SemiBold" Padding="20,10" CornerRadius="8" Command="{Binding OrderUser}"/>
+			<Button Content="Все заказы" IsVisible="{Binding IsVisibleAdmin}" Background="#00BFFF" Foreground="White" FontSize="14" FontWeight="SemiBold" Padding="20,10" CornerRadius="8" Command="{Binding AllOrder}"/>
+		</StackPanel>
+
+		<ListBox Name="ProductList" ItemsSource="{Binding Product}" Height="600" Width="1200" SelectionMode="Single" Background="#F0F8FF" BorderThickness="0" CornerRadius="10">
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+					<Border Background="#87CEFA" CornerRadius="8" Padding="20,15" Margin="5">
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+							<TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+							<TextBlock Grid.Column="1" Text="{Binding Price, StringFormat='{}{0}₽'}" FontSize="14" FontWeight="Medium" Foreground="White" VerticalAlignment="Center" Margin="20,0"/>
+							<TextBlock Grid.Column="2" Text="{Binding Quantity, StringFormat='Остаток: {0}'}" FontSize="12" FontWeight="Medium" Foreground="White" VerticalAlignment="Center"/>
+						</Grid>
+					</Border>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+
+		<Border Background="#00BFFF" CornerRadius="10" Padding="15,10" HorizontalAlignment="Center">
+			<TextBlock Text="{Binding Product.Count, StringFormat='Всего товаров: {0}'}" FontSize="14" FontWeight="Medium" Foreground="White"/>
+		</Border>
+	</StackPanel>
+</UserControl>
